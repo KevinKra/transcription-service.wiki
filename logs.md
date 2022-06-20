@@ -7,4 +7,17 @@
  
 ![Screen Shot 2022-06-19 at 7 08 53 PM](https://user-images.githubusercontent.com/43081008/174544632-f68c4cf4-9e2b-472d-b9ee-d7027901ed3a.png)
  
-- Other efforts today mostly resolve towards DRYing up the code between my tests and actual files. Most noticeably, I'm not exporting `data-testid` variables from the components and importing them into the tests. Figured it makes sense to have them there on the component as opposed to abstracted away into the test suites. 
+- Other efforts today mostly resolve towards DRYing up the code between my tests and actual files. Most noticeably, I'm not exporting `data-testid` variables from the components and importing them into the tests. Figured it makes sense to have them there on the component as opposed to abstracting away into the test suites. 
+
+### june 21, 2022
+
+read: [write fewer longer tests - kent c. dodds](https://kentcdodds.com/blog/write-fewer-longer-tests)
+
+Reading "Write fewer longer tests" left me with some interesting observations. 
+- First, he uses a different package: `import {render, wait, cleanup} from '@testing-library/react/pure'` as opposed to hitting the `/react` folder. I wonder if that means there are two different versions?
+- Second, he uses a `let utils` declaration at the top of the suite to avoid re-rendering the component in every single test. It's a pattern I'm familiar with, but so far failed to leverage in my RTL tests.
+- He uses a `mockResolvedValueOnce` and a `jest.resetAllMocks()` functions in a `beforeAll` and `afterAll`
+- You shouldn't break down your tests into isolated assertions because ... The tests are not at all isolated, Mutable variables are shared between tests, and Asynchronous things can happen between tests resulting in you getting act warnings.
+- rtl `screen` can detect the current render? ie `screen.getByRole`.
+- **we've violated that "one assertion per test" rule, but that rule was originally created because testing frameworks did a poor job of giving you the contextual information you needed to determine what was causing your test failures.**
+- "I should note that I wouldn't recommend rendering the same component multiple times in a single test block (re-renders are ok if you're testing what happens on prop updates for example)."
