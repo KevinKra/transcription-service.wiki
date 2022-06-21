@@ -1,4 +1,4 @@
-### june 20, 2022
+### june 19, 2022
 
 - I've been working through the project trying to update and resolve my dependencies in an effort to more or less get a clean slate working. It has required a decent amount of effort but it feels well worth it since I'm able to revisit a lot of older components and get up to speed. 
 
@@ -9,7 +9,7 @@
  
 - Other efforts today mostly resolve towards DRYing up the code between my tests and actual files. Most noticeably, I'm not exporting `data-testid` variables from the components and importing them into the tests. Figured it makes sense to have them there on the component as opposed to abstracting away into the test suites. 
 
-### june 21, 2022
+### june 20, 2022
 
 read: [write fewer longer tests - kent c. dodds](https://kentcdodds.com/blog/write-fewer-longer-tests)
 
@@ -21,3 +21,14 @@ Reading "Write fewer longer tests" left me with some interesting observations.
 - rtl `screen` can detect the current render? ie `screen.getByRole`.
 - **we've violated that "one assertion per test" rule, but that rule was originally created because testing frameworks did a poor job of giving you the contextual information you needed to determine what was causing your test failures.**
 - "I should note that I wouldn't recommend rendering the same component multiple times in a single test block (re-renders are ok if you're testing what happens on prop updates for example)."
+
+### june 21, 2022
+
+read: [common mistakes with react testing library - kent c. dodds](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
+
+I'm still not entirely sure what is causing the memory leak. I know from my interactions, that it _only_ happens (_sometimes_) when my `SelectMedia` component is included within the testing suite. Though, I'm still not sure what's triggering it. I have a few ideas:
+  - `--verbose` flag in `jest` command triggers some sort of wonky behavior that causes a behavior leak.
+  - `react-hook-forms` `watch` command might be causing issues. https://github.com/react-hook-form/react-hook-form/issues/6830
+  - there could be some sort of clean-up operation not kicking off either in the component or API calls.
+I have also continued focusing on rebuilding the `SelectMedia` component's test for two reasons, to refamiliarize myself with RTL and also try to debug the memory leak.
+In regards to the rewriting of the tests, I've followed the pattern described in the "Write fewer longer tests" blog linked above. My code feels significantly more readable.
